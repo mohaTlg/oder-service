@@ -1,4 +1,4 @@
-package org.cwa.oderservice.Repository;
+package org.cwa.oderservice.repository;
 
 import org.cwa.oderservice.model.Order;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -7,6 +7,5 @@ import java.util.List;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
-    // Une méthode pour trouver toutes les commandes d'un utilisateur précis
     List<Order> findByUserId(Long userId);
 }

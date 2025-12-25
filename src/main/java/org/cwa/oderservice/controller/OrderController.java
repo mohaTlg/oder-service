@@ -1,7 +1,7 @@
-package org.cwa.oderservice.Controller;
+package org.cwa.oderservice.controller;
 
-import org.cwa.oderservice.Repository.OrderRepository;
 import org.cwa.oderservice.model.Order;
+import org.cwa.oderservice.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,23 +12,20 @@ import java.util.List;
 public class OrderController {
 
     @Autowired
-    private OrderRepository orderRepository;
+    private OrderService orderService;
 
-    // Créer une commande
     @PostMapping
     public Order createOrder(@RequestBody Order order) {
-        return orderRepository.save(order);
+        return orderService.createOrder(order);
     }
 
-    // Récupérer toutes les commandes
     @GetMapping
     public List<Order> getAllOrders() {
-        return orderRepository.findAll();
+        return orderService.getAllOrders();
     }
 
-    // Récupérer les commandes d'un utilisateur spécifique
     @GetMapping("/user/{userId}")
     public List<Order> getOrdersByUser(@PathVariable Long userId) {
-        return orderRepository.findByUserId(userId);
+        return orderService.getOrdersByUserId(userId);
     }
 }

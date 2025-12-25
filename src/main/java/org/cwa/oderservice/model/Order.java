@@ -3,28 +3,26 @@ package org.cwa.oderservice.model;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "orders") // "order" est un mot réservé SQL, donc on met "orders" au pluriel
+@Table(name = "orders")
 public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long userId; // Qui a passé la commande ?
+    private Long userId;
     private String product;
     private int quantity;
 
-    // Constructeur vide (obligatoire pour JPA)
     public Order() {}
 
-    // Constructeur normal
     public Order(Long userId, String product, int quantity) {
         this.userId = userId;
         this.product = product;
         this.quantity = quantity;
     }
 
-    // Getters et Setters (Génère-les avec Alt+Inser ou clic droit -> Generate)
+    //Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
